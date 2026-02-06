@@ -38,6 +38,8 @@ spec:
             port: 80
           initialDelaySeconds: 5
           periodSeconds: 5
+      imagePullSecrets:
+      - name: gitea-registry
 ---
 apiVersion: v1
 kind: Service
