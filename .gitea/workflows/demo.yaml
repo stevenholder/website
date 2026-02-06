@@ -16,7 +16,7 @@ jobs:
         uses: docker/login-action@v3
         with:
           registry: banzai:3000
-          username: ${{ vars.actor }}
+          username: stevenholder
           password: ${{ secrets.token }}
 
       - name: Build and push Docker image
@@ -25,7 +25,7 @@ jobs:
           context: .
           platforms: linux/amd64
           push: true
-          tags: banzai:3000/${{ vars.actor }}/stevenholder.info:${{ gitea.sha }}
+          tags: banzai:3000/${{ gitea.repository }}/stevenholder.info:${{ gitea.sha }}
 
       - name: Set up kubectl
         uses: azure/setup-kubectl@v3
