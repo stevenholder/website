@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
       - name: stevenholder-info
-        image: stevenholder/stevenholder.info:${IMAGE_TAG}
+        image: ${CONTAINER_IMAGE}
         ports:
         - containerPort: 80
         resources:

@@ -2,6 +2,9 @@ name: Build and Deploy
 run-name: ${{ gitea.actor }} is building and deploying 🚀
 on: [push]
 
+env:
+  CONTAINER_IMAGE: banzai:3000/${{ gitea.repository }}/stevenholder.info:${{ gitea.sha }}
+
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
@@ -13,11 +16,8 @@ jobs:
         uses: docker/setup-buildx-action@v3
 
       - name: Login to Container Registry
-        uses: docker/login-action@v3
-        with:
-          registry: banzai:3000
-          username: stevenholder
-          password: ${{ secrets.token }}
+        run: |
+          docker login banzai:3000 -u ${{ secrets.USERNAME }} -p ${{ secrets.TOKEN }}
 
       - name: Build and push Docker image
         uses: docker/build-push-action@v5
@@ -25,7 +25,7 @@ jobs:
           context: .
           platforms: linux/amd64
           push: true
-          tags: banzai:3000/${{ gitea.repository }}/stevenholder.info:${{ gitea.sha }}
+          tags: ${{ env.CONTAINER_IMAGE }}
 
       - name: Set up kubectl
         uses: azure/setup-kubectl@v3
@@ -36,5 +36,5 @@ jobs:
         run: |
           mkdir -p ~/.kube
           echo "${{ secrets.KUBECONFIG }}" > ~/.kube/config
-          IMAGE_TAG=${{ gitea.sha }} kubectl apply -f deployment.yaml
+          CONTAINER_IMAGE=${{ env.CONTAINER_IMAGE }} kubectl apply -f deployment.yaml
           kubectl apply -f ingress.yaml
