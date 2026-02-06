@@ -3,7 +3,7 @@ run-name: ${{ gitea.actor }} is building and deploying 🚀
 on: [push]
 
 env:
-  CONTAINER_IMAGE: banzai:3000/${{ gitea.repository }}:${{ gitea.sha }}
+  CONTAINER_IMAGE: banzai:3000/stevenholder/stevenholderinfo:${{ gitea.sha }}
 
 jobs:
   build-and-deploy:
