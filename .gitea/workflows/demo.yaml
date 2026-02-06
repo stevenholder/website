@@ -14,14 +14,26 @@ jobs:
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
+        with:
+          config-inline: |
+            [registry."banzai:3000"]
+            http = true
+            insecure = true
 
       - name: Login to Container Registry
-        run: |
-          docker login banzai:3000 -u ${{ secrets.USERNAME }} -p ${{ secrets.TOKEN }}
+        uses: docker/login-action@v3
+        with:
+          registry: banzai:3000
+          username: ${{ secrets.USERNAME }}
+          password: ${{ secrets.TOKEN }}
 
       - name: Build and push Docker image
-        run: |
-          docker buildx build --platform linux/amd64 -t ${{ env.CONTAINER_IMAGE }} --push .
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          platforms: linux/amd64
+          push: true
+          tags: ${{ env.CONTAINER_IMAGE }}
 
       - name: Set up kubectl
         uses: azure/setup-kubectl@v3
