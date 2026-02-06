@@ -20,12 +20,8 @@ jobs:
           docker login banzai:3000 -u ${{ secrets.USERNAME }} -p ${{ secrets.TOKEN }}
 
       - name: Build and push Docker image
-        uses: docker/build-push-action@v5
-        with:
-          context: .
-          platforms: linux/amd64
-          push: true
-          tags: ${{ env.CONTAINER_IMAGE }}
+        run: |
+          docker buildx build --platform linux/amd64 -t ${{ env.CONTAINER_IMAGE }} --push .
 
       - name: Set up kubectl
         uses: azure/setup-kubectl@v3
