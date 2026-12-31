@@ -46,4 +46,4 @@ spec:
             timeoutSeconds: 2
             failureThreshold: 3
       imagePullSecrets:
-        - name: gitea-registry
+        - name: ghcr

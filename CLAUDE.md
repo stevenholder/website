@@ -14,6 +14,11 @@ Static site using the Eleventy (11ty) static site generator project.
 ## Deployment
 - the publish command is `npx @11ty/eleventy` which will complie the blog to the _site folder
 
+## CI / Images
+- Images are built and pushed by `.github/workflows/build-and-deploy.yml` to GHCR (`ghcr.io/stevenholder/website`), tagged with the commit SHA and `latest`.
+- The workflow deploys with `envsubst` (`CONTAINER_IMAGE`) and needs the `KUBECONFIG` repository secret. The `ghcr` pull secret in the `website` namespace must grant `read:packages`.
+- Do not use Gitea (`git.stevenholder.info`) or `.gitea/workflows/` anymore.
+
 ## Kubernetes
 - Ingress is a standard `networking.k8s.io/v1` Ingress with `ingressClassName: traefik`; do not use Traefik CRDs (`IngressRoute`) unless the cluster has the Traefik CRDs installed.
 - HTTP only for now: the Ingress has no `tls:` block and no cert-manager issuer exists on this cluster. Do not add TLS until Traefik ACME or cert-manager is configured.

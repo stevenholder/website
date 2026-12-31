@@ -13,12 +13,12 @@ Personal website built with Eleventy static site generator.
 
 1. Build the Docker image:
 ```bash
-docker build -f deploy/Dockerfile -t stevenholder/stevenholder.info:latest .
+docker build -f deploy/Dockerfile -t ghcr.io/stevenholder/website:latest .
 ```
 
-2. Push to your container registry:
+2. Push to GHCR:
 ```bash
-docker push stevenholder/stevenholder.info:latest
+docker push ghcr.io/stevenholder/website:latest
 ```
 
 3. Deploy to Kubernetes (requires a Traefik IngressClass named `traefik`; HTTP
