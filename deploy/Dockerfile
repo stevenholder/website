@@ -4,14 +4,12 @@ FROM node:18-alpine AS builder
 # Set working directory
 WORKDIR /app
 
-# Copy package files
-COPY package*.json ./
-
-# Install dependencies
-RUN npm ci --only=production
-
-# Copy source code
+# Copy source code first: npm ci runs the prepare (husky) script,
+# which needs .husky/ present.
 COPY . .
+
+# Install dependencies (skip scripts: husky hooks are not needed to build)
+RUN npm ci --ignore-scripts
 
 # Build the static site
 RUN npx @11ty/eleventy
