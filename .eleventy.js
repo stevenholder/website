@@ -4,6 +4,7 @@ module.exports = function(eleventyConfig) {
   // Copy static files
   eleventyConfig.addPassthroughCopy("assets/css");
   eleventyConfig.addPassthroughCopy("assets/fonts");
+  eleventyConfig.addPassthroughCopy("assets/icons");
 
   // Set the template engine
   eleventyConfig.setTemplateFormats(["html", "md", "njk"]);
