@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: stevenholder-info
+  namespace: website
+  labels:
+    app: stevenholder-info
+spec:
+  type: ClusterIP
+  selector:
+    app: stevenholder-info
+  ports:
+    - name: http
+      protocol: TCP
+      port: 80
+      targetPort: http

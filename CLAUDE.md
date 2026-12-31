@@ -14,6 +14,12 @@ Static site using the Eleventy (11ty) static site generator project.
 ## Deployment
 - the publish command is `npx @11ty/eleventy` which will complie the blog to the _site folder
 
+## Kubernetes
+- Ingress is a standard `networking.k8s.io/v1` Ingress with `ingressClassName: traefik`; do not use Traefik CRDs (`IngressRoute`) unless the cluster has the Traefik CRDs installed.
+- TLS is terminated by Traefik via cert-manager (`cert-manager.io/cluster-issuer: letsencrypt`); the Ingress references secret `stevenholder-info-tls`.
+- The service is `ClusterIP` only; Traefik routes to it via the Ingress. Do not use `LoadBalancer` for this site.
+- Deploy order: `deploy/namespace.yaml`, `deploy/deployment.yaml` (envsubst `CONTAINER_IMAGE`), `deploy/service.yaml`, `deploy/ingress.yaml`.
+
 ## Commits
 - Use Conventional Commits, always: `type(scope): subject`
 - Types: `feat`, `fix`, `docs`, `style`, `refactor`, `test`, `chore`, `ci`, `build`, `perf`, `revert`

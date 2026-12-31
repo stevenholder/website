@@ -21,9 +21,12 @@ docker build -f deploy/Dockerfile -t stevenholder/stevenholder.info:latest .
 docker push stevenholder/stevenholder.info:latest
 ```
 
-3. Deploy to Kubernetes:
+3. Deploy to Kubernetes (requires a Traefik IngressClass named `traefik` and a
+   `letsencrypt` cert-manager ClusterIssuer):
 ```bash
+kubectl apply -f deploy/namespace.yaml
 envsubst < deploy/deployment.yaml | kubectl apply -f -
+kubectl apply -f deploy/service.yaml
 kubectl apply -f deploy/ingress.yaml
 ```
 

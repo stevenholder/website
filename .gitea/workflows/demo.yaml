@@ -45,5 +45,7 @@ jobs:
           mkdir -p ~/.kube
           echo "${{ secrets.KUBECONFIG }}" > ~/.kube/config
           export CONTAINER_IMAGE=${{ env.CONTAINER_IMAGE }}
+          kubectl apply -f deploy/namespace.yaml
           envsubst < deploy/deployment.yaml | kubectl apply -f -
+          kubectl apply -f deploy/service.yaml
           kubectl apply -f deploy/ingress.yaml
