@@ -2,9 +2,7 @@ const moment = require('moment');
 
 module.exports = function(eleventyConfig) {
   // Copy static files
-  eleventyConfig.addPassthroughCopy("css");
-  eleventyConfig.addPassthroughCopy("js");
-  eleventyConfig.addPassthroughCopy("images");
+  eleventyConfig.addPassthroughCopy("assets/css");
 
   // Set the template engine
   eleventyConfig.setTemplateFormats(["html", "md", "njk"]);
@@ -23,14 +21,14 @@ module.exports = function(eleventyConfig) {
 
   // Create a collection for posts
   eleventyConfig.addCollection("posts", function(collectionApi) {
-    return collectionApi.getFilteredByGlob("_posts/*.md").sort(function(a, b) {
+    return collectionApi.getFilteredByGlob("content/_posts/*.md").sort(function(a, b) {
       return b.date - a.date;
     });
   });
 
   return {
     dir: {
-      input: ".",
+      input: "content",
       output: "_site",
       includes: "_includes",
       data: "_data"

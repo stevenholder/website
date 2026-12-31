@@ -13,7 +13,7 @@ Personal website built with Eleventy static site generator.
 
 1. Build the Docker image:
 ```bash
-docker build -t stevenholder/stevenholder.info:latest .
+docker build -f deploy/Dockerfile -t stevenholder/stevenholder.info:latest .
 ```
 
 2. Push to your container registry:
@@ -23,8 +23,8 @@ docker push stevenholder/stevenholder.info:latest
 
 3. Deploy to Kubernetes:
 ```bash
-kubectl apply -f deployment.yaml
-kubectl apply -f ingress.yaml
+envsubst < deploy/deployment.yaml | kubectl apply -f -
+kubectl apply -f deploy/ingress.yaml
 ```
 
 ### Local Development
