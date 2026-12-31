@@ -43,19 +43,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Connect to Tailscale
+        uses: tailscale/github-action@6cae46e2d796f265265cfcf628b72a32b4d7cade # v3.3.0
+        with:
+          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
+          tags: tag:ci
+
       - name: Install envsubst
         run: |
           sudo apt-get update -y
           sudo apt-get install -y gettext-base
 
-      - name: Install SSH key
-        uses: shimadakei/actions-ssh-key@v1.3.0
-        with:
-          key: ${{ secrets.GINKGO_SSH_KEY }}
-          name: ginkgo
-          host: ginkgo
-          port: 22
-          user: steve
+      - uses: azure/setup-kubectl@v4
 
       - name: Write kubeconfig and fix API address
         run: |
@@ -66,23 +66,11 @@ jobs:
           # so rewrite the server to the control-plane IP.
           sed -i 's|https://panda1:6443|https://192.168.1.163:6443|' ~/.kube/config
 
-      - name: Deploy to Kubernetes via ginkgo
+      - name: Deploy to Kubernetes
         run: |
           export CONTAINER_IMAGE=${{ env.IMAGE }}:${{ github.sha }}
-          # The API is only reachable from the LAN, not over Tailscale.
-          # ginkgo is a Tailscale peer with LAN access to panda1, so deploy
-          # by uploading the kubeconfig + manifests and running kubectl there.
-          mkdir -p deploy-rendered
-          envsubst < deploy/deployment.yaml > deploy-rendered/deployment.yaml
-          cp deploy/namespace.yaml deploy/service.yaml deploy/ingress.yaml deploy-rendered/
-          scp ~/.kube/config ginkgo:~/.kube/config
-          scp -r deploy-rendered ginkgo:~/website-deploy
-          ssh ginkgo '
-            set -e
-            export KUBECONFIG=~/.kube/config
-            kubectl apply -f ~/website-deploy/namespace.yaml
-            kubectl apply -f ~/website-deploy/deployment.yaml
-            kubectl apply -f ~/website-deploy/service.yaml
-            kubectl apply -f ~/website-deploy/ingress.yaml
-            kubectl rollout status deploy/stevenholder-info -n website --timeout=120s
-          '
+          kubectl apply -f deploy/namespace.yaml
+          envsubst < deploy/deployment.yaml | kubectl apply -f -
+          kubectl apply -f deploy/service.yaml
+          kubectl apply -f deploy/ingress.yaml
+          kubectl rollout status deploy/stevenholder-info -n website --timeout=120s
