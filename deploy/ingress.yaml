@@ -49,3 +49,23 @@ spec:
                 name: stevenholder-info
                 port:
                   name: http
+    - host: stevenholder.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: stevenholder-info
+                port:
+                  name: http
+    - host: www.stevenholder.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: stevenholder-info
+                port:
+                  name: http
