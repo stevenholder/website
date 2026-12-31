@@ -18,8 +18,8 @@ title: Steven Holder
 █     █ █     █ █       █     █ █       █    █
 █     █ █     █ █       █     █ █       █    █
 ███████ █     █ █       █     █ ██████  ██████
-█     █ █     █ █       █     █ █       █  █
-█     █ █     █ █       █     █ █       █   █
+█     █ █     █ █       █     █ █       █  █  
+█     █ █     █ █       █     █ █       █   █ 
 █     █  █████  ███████ ██████  ███████ █    █</pre>
 
   <p class="prompt">$ whoami<span class="cursor" aria-hidden="true"></span></p>
