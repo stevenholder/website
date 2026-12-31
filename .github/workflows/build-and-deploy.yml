@@ -57,17 +57,14 @@ jobs:
 
       - uses: azure/setup-kubectl@v4
 
-      - name: Write kubeconfig
-        run: |
-          mkdir -p ~/.kube
-          echo "${{ secrets.KUBECONFIG }}" > ~/.kube/config
-          # Requires panda1 to be a Tailscale peer (hostname "panda1") so
-          # MagicDNS resolves it; the API certificate includes DNS:panda1.
+      - name: Point kubectl at the operator's API proxy
+        run: tailscale configure kubeconfig tailscale-operator
 
       - name: Deploy to Kubernetes
         run: |
           export CONTAINER_IMAGE=${{ env.IMAGE }}:${{ github.sha }}
           kubectl apply -f deploy/namespace.yaml
+          kubectl apply -f deploy/rbac.yaml
           envsubst < deploy/deployment.yaml | kubectl apply -f -
           kubectl apply -f deploy/service.yaml
           kubectl apply -f deploy/ingress.yaml

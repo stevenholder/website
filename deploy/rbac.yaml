@@ -1,0 +1,44 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: ci-deploy
+  namespace: website
+  labels:
+    app.kubernetes.io/part-of: stevenholder.info
+rules:
+  - apiGroups: ["", "apps", "batch", "networking.k8s.io"]
+    resources:
+      - deployments
+      - services
+      - secrets
+      - configmaps
+      - ingresses
+      - pods
+      - pods/log
+    verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+  - apiGroups: ["apps"]
+    resources: ["deployments/status", "replicasets"]
+    verbs: ["get", "list", "watch"]
+  # apply includes this file, so CD must be able to read and update the
+  # Role/RoleBinding. Kubernetes' escalation check keeps this from being a
+  # ladder: an actor may only write Roles whose permissions are a subset
+  # of its own.
+  - apiGroups: ["rbac.authorization.k8s.io"]
+    resources: ["roles", "rolebindings"]
+    verbs: ["get", "list", "watch", "create", "update", "patch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: ci-deploy
+  namespace: website
+  labels:
+    app.kubernetes.io/part-of: stevenholder.info
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: ci-deploy
+subjects:
+  - apiGroup: rbac.authorization.k8s.io
+    kind: Group
+    name: ci-deployers
