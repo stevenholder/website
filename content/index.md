@@ -22,6 +22,5 @@ title: Steven Holder
 █     █ █     █ █       █     █ █       █   █
 █     █  █████  ███████ ██████  ███████ █    █</pre>
 
-  <p class="hero-status"><span class="dot" aria-hidden="true"></span> System online</p>
   <p class="prompt">$ whoami<span class="cursor" aria-hidden="true"></span></p>
 </section>
