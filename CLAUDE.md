@@ -16,7 +16,7 @@ Static site using the Eleventy (11ty) static site generator project.
 
 ## CI / Images
 - Images are built and pushed by `.github/workflows/build-and-deploy.yml` to GHCR (`ghcr.io/stevenholder/website`), tagged with the commit SHA and `latest`.
-- The workflow builds/pushes in one job and deploys in a second. The deploy job joins the tailnet via `tailscale/github-action` (`tag:ci`, secrets `TS_OAUTH_CLIENT_ID` / `TS_OAUTH_SECRET`), then runs `kubectl` directly. The `KUBECONFIG` repository secret is required; its `panda1` hostname is rewritten to the control-plane IP `192.168.1.163` (the API cert includes the IP SAN) because runners cannot resolve LAN hostnames. The `ghcr` pull secret in the `website` namespace must grant `read:packages`.
+- The workflow builds/pushes in one job and deploys in a second. The deploy job joins the tailnet via `tailscale/github-action` (`tag:ci`, secrets `TS_OAUTH_CLIENT_ID` / `TS_OAUTH_SECRET`), then runs `kubectl` directly against `https://panda1:6443` from the `KUBECONFIG` secret. Prerequisite: the panda nodes must be Tailscale peers with hostname `panda1` so MagicDNS resolves it (the API cert includes `DNS:panda1`). The `ghcr` pull secret in the `website` namespace must grant `read:packages`.
 - Do not use Gitea (`git.stevenholder.info`) or `.gitea/workflows/` anymore.
 
 ## Kubernetes

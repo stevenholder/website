@@ -57,14 +57,12 @@ jobs:
 
       - uses: azure/setup-kubectl@v4
 
-      - name: Write kubeconfig and fix API address
+      - name: Write kubeconfig
         run: |
           mkdir -p ~/.kube
           echo "${{ secrets.KUBECONFIG }}" > ~/.kube/config
-          # The kubeconfig uses the LAN hostname "panda1", which GitHub
-          # runners cannot resolve. The API certificate includes the IP SAN,
-          # so rewrite the server to the control-plane IP.
-          sed -i 's|https://panda1:6443|https://192.168.1.163:6443|' ~/.kube/config
+          # Requires panda1 to be a Tailscale peer (hostname "panda1") so
+          # MagicDNS resolves it; the API certificate includes DNS:panda1.
 
       - name: Deploy to Kubernetes
         run: |
