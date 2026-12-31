@@ -3,6 +3,7 @@ const moment = require('moment');
 module.exports = function(eleventyConfig) {
   // Copy static files
   eleventyConfig.addPassthroughCopy("assets/css");
+  eleventyConfig.addPassthroughCopy("assets/fonts");
 
   // Set the template engine
   eleventyConfig.setTemplateFormats(["html", "md", "njk"]);
