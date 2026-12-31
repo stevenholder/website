@@ -19,13 +19,6 @@ module.exports = function(eleventyConfig) {
     return moment(date).format("MMMM Do YYYY");
   });
 
-  // Create a collection for posts
-  eleventyConfig.addCollection("posts", function(collectionApi) {
-    return collectionApi.getFilteredByGlob("content/_posts/*.md").sort(function(a, b) {
-      return b.date - a.date;
-    });
-  });
-
   return {
     dir: {
       input: "content",
