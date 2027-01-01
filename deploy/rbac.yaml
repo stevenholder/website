@@ -6,19 +6,15 @@ metadata:
   labels:
     app.kubernetes.io/part-of: stevenholder.info
 rules:
-  - apiGroups: ["", "apps", "batch", "networking.k8s.io"]
-    resources:
-      - deployments
-      - services
-      - secrets
-      - configmaps
-      - ingresses
-      - pods
-      - pods/log
-    verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+  - apiGroups: [""]
+    resources: ["services"]
+    verbs: ["get", "list", "watch", "create", "patch"]
   - apiGroups: ["apps"]
-    resources: ["deployments/status", "replicasets"]
-    verbs: ["get", "list", "watch"]
+    resources: ["deployments"]
+    verbs: ["get", "list", "watch", "create", "patch"]
+  - apiGroups: ["networking.k8s.io"]
+    resources: ["ingresses"]
+    verbs: ["get", "list", "watch", "create", "patch"]
   # apply includes this file, so CD must be able to read and update the
   # Role/RoleBinding. Kubernetes' escalation check keeps this from being a
   # ladder: an actor may only write Roles whose permissions are a subset

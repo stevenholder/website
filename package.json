@@ -7,7 +7,7 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "build": "eleventy",
     "serve": "eleventy --serve",
-    "clean": "rm -rf _site",
+    "clean": "node -e \"require('node:fs').rmSync('_site', { recursive: true, force: true })\"",
     "prepare": "husky"
   },
   "keywords": [],
@@ -16,6 +16,7 @@
   "type": "commonjs",
   "dependencies": {
     "@11ty/eleventy": "^3.1.2",
+    "markdown-it": "^14.5.0",
     "moment": "^2.30.1"
   },
   "devDependencies": {

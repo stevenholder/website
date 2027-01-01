@@ -1,11 +1,8 @@
 # Multi-stage build for production
-FROM node:18-alpine AS builder
+FROM node:24-alpine AS builder
 
-# Set working directory
 WORKDIR /app
 
-# Copy source code first: npm ci runs the prepare (husky) script,
-# which needs .husky/ present.
 COPY . .
 
 # Install dependencies (skip scripts: husky hooks are not needed to build)
@@ -26,9 +23,9 @@ COPY --from=builder /app/_site /usr/share/nginx/html
 # Expose port
 EXPOSE 80
 
-# Health check
+# Health check using BusyBox wget, which is included in nginx:alpine
 HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
-  CMD curl -f http://localhost/ || exit 1
+  CMD wget -q -O /dev/null http://127.0.0.1/ || exit 1
 
 # Default command (nginx will start automatically)
 CMD ["nginx", "-g", "daemon off;"]
