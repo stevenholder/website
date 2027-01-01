@@ -15,6 +15,10 @@ spec:
       labels:
         app: stevenholder-info
     spec:
+      automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: stevenholder-info
           image: $CONTAINER_IMAGE
